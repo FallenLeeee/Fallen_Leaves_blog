@@ -1,110 +1,217 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="FallenLeaves 的个人博客 —— 流萤厨一只，没事喜欢捣鼓 AI，写点小玩意儿。">
-    <meta name="theme-color" content="#050505">
-    <meta property="og:title" content="FallenLeaves的博客">
-    <meta property="og:description" content="流萤厨一只，没事喜欢捣鼓 AI，写点小玩意儿。">
-    <meta property="og:type" content="website">
-    <title>FallenLeaves的博客</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- 字体不阻塞首屏：先按 print 加载，onload 后切 all -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="css/main.css?v=3">
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "./vendor/three/three.module.min.js",
-            "three/addons/": "./vendor/three/addons/"
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FallenLeaves 的博客</title>
+<meta name="description" content="FallenLeaves 的个人博客：流萤厨一只，没事喜欢捣鼓 AI，写点小玩意儿。">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FallenLeaves">
+<meta property="og:title" content="FallenLeaves 的博客">
+<meta property="og:description" content="流萤厨一只，没事喜欢捣鼓 AI，写点小玩意儿。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css?v=4">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">
+{
+    "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/addons/"
     }
-    </script>
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">跳到正文</a>
 
-    <div id="loadingScreen" aria-hidden="true">
-        <canvas id="loadingGrid"></canvas>
-        <div id="ui"></div>
-        <div id="loadingLabel">✦ LOADING</div>
-    </div>
+<canvas id="webgl" aria-hidden="true"></canvas>
+<div class="overlay"></div>
+<div class="firefly-wrap" aria-hidden="true">
+    <div class="firefly-glow"></div>
+    <img class="corner-firefly" src="firefly.svg" alt="" draggable="false">
+</div>
 
-    <canvas id="webgl" aria-hidden="true"></canvas>
-    <div class="overlay"></div>
-
-    <div class="firefly-wrap" aria-hidden="true">
-        <div class="firefly-glow"></div>
-        <img class="corner-firefly" src="firefly.svg" alt="">
-    </div>
-
-    <div class="container" id="ui-root">
-        <header class="hero reveal">
-            <h1>FallenLeaves</h1>
-            <p class="siteline">—— 落叶 ——</p>
-            <div class="social">
-                <a href="https://space.bilibili.com/491062624" target="_blank" rel="noopener">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.562 3.76v7.36c-.038 1.51-.558 2.765-1.562 3.761s-2.263 1.52-3.773 1.574H5.333c-1.51-.054-2.769-.578-3.773-1.574C.556 20.112.036 18.857 0 17.346v-7.36c.036-1.51.556-2.765 1.562-3.76C2.564 5.231 3.823 4.707 5.333 4.653h.854l-1.6-2.56a.853.853 0 1 1 1.493-.853L7.68 4.653h8.64l1.6-2.453a.853.853 0 1 1 1.493.853l-1.6 2.56zM12 6.187c-2.243 0-3.973.192-5.19.576-1.217.384-2.078.907-2.582 1.568-.505.66-.757 1.587-.757 2.779v3.36c0 1.163.262 2.077.787 2.739.524.662 1.378 1.182 2.56 1.562 1.183.38 2.91.576 5.182.576 2.272 0 3.999-.196 5.182-.576 1.182-.38 2.036-.9 2.56-1.562.525-.662.788-1.576.788-2.74v-3.359c0-1.192-.252-2.118-.757-2.779-.504-.66-1.365-1.184-2.582-1.568-1.217-.384-2.947-.576-5.19-.576zm-3.2 4.16c.373 0 .71.149 1.012.448.302.299.454.633.454 1.003v.853c0 .37-.152.704-.454 1.003a1.395 1.395 0 0 1-1.012.448c-.373 0-.71-.149-1.012-.448a1.351 1.351 0 0 1-.454-1.003v-.853c0-.37.152-.704.454-1.003.302-.299.639-.448 1.012-.448zm6.4 0c.373 0 .71.149 1.012.448.302.299.454.633.454 1.003v.853c0 .37-.152.704-.454 1.003a1.395 1.395 0 0 1-1.012.448c-.373 0-.71-.149-1.012-.448a1.351 1.351 0 0 1-.454-1.003v-.853c0-.37.152-.704.454-1.003.302-.299.639-.448 1.012-.448z"/></svg>
-                    Bilibili
-                    <span class="badge">FALLENLEAVES_233</span>
-                </a>
-                <a href="https://github.com/FallenLeeee" target="_blank" rel="noopener">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                    GitHub
-                    <span class="badge">FallenLeeee</span>
-                </a>
-                <a href="https://www.douyin.com/user/MS4wLjABAAAAR3K6HW8QwsuaDjyFrAQt5fJtC8XMJB4SMzOgHcVDwGEND9ABQGiOGqcGqluFDxd0" target="_blank" rel="noopener">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-                    抖音
-                    <span class="badge">FallenLee</span>
-                </a>
-            </div>
-        </header>
-
-        <div class="section reveal">
-            <h2 class="section-title"><span class="star">✦</span> About</h2>
-            <p class="about-text">流萤厨一只，没事喜欢捣鼓AI。还是学生时间不多，再加上懒得考证所以没啥成就，就喜欢没事的时候写点小玩意儿。</p>
-        </div>
-
-        <div class="skills-section reveal">
-            <h2 class="section-title"><span class="star">✦</span> Tech Stack</h2>
-            <div class="skills-grid">
-                <span class="skill-tag">C#</span>
-                <span class="skill-tag">Java</span>
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">Docker</span>
-            </div>
-        </div>
-
-        <div class="github-section reveal">
-            <h2 class="section-title"><span class="star">✦</span> GitHub</h2>
-            <div class="github-stats">
-                <a href="https://github.com/FallenLeeee" target="_blank" rel="noopener" class="gh-stat-card" data-label="GitHub Stats">
-                    <img src="https://github-readme-stats-eight-theta.vercel.app/api?username=FallenLeeee&show_icons=true&bg_color=050505&text_color=777&title_color=bbb&icon_color=555&hide_border=true&hide_rank=true&card_width=300" alt="GitHub Stats" height="85" loading="eager" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('fallback')">
-                    <span class="gh-fallback">FallenLeeee 的 GitHub 统计</span>
-                </a>
-                <a href="https://github.com/FallenLeeee" target="_blank" rel="noopener" class="gh-stat-card" data-label="Top Languages">
-                    <img src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=FallenLeeee&layout=compact&bg_color=050505&text_color=777&title_color=bbb&hide_border=true&card_width=300" alt="Top Languages" height="85" loading="eager" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('fallback')">
-                    <span class="gh-fallback">FallenLeeee 的常用语言</span>
-                </a>
-            </div>
-        </div>
-
-        <div class="section reveal" id="projects-section">
-            <h2 class="section-title"><span class="star">✦</span> Projects</h2>
-            <div id="projects-container"></div>
+<header class="bar">
+    <a class="bar-brand" href="#top"><span class="p" aria-hidden="true">❯</span>fallenleaves</a>
+    <nav class="bar-nav" aria-label="主导航">
+        <a href="#about">about</a>
+        <a href="#stack">stack</a>
+        <a href="#github">github</a>
+        <a href="#projects">projects</a>
+    </nav>
+    <span class="bar-state"><i class="led"></i>online</span>
+    <div class="bar-menu-wrap" id="bar-menu-wrap" hidden>
+        <button class="bar-menu-btn" type="button" id="bar-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="bar-menu"><span aria-hidden="true">≡</span> menu</button>
+        <div class="bar-menu-pop" id="bar-menu" role="menu" aria-labelledby="bar-menu-btn" hidden>
+            <div class="bar-menu-head"><span>menu</span></div>
+            <a class="bar-menu-item" href="#top" role="menuitem"><span class="k" aria-hidden="true">↑</span><span>回到顶部</span></a>
+            <a class="bar-menu-item" href="https://github.com/FallenLeeee" target="_blank" rel="noopener" role="menuitem"><span class="k" aria-hidden="true">↗</span><span>GitHub 主页</span></a>
+            <a class="bar-menu-item" href="https://github.com/FallenLeeee/Fallen_Leaves_blog" target="_blank" rel="noopener" role="menuitem"><span class="k" aria-hidden="true">↗</span><span>博客源码</span></a>
         </div>
     </div>
+</header>
 
-    <footer class="footer reveal">
-        © 2026 FallenLeaves<span class="sep">✦</span><a href="https://github.com/FallenLeeee" target="_blank" rel="noopener">GitHub</a><span class="sep">✦</span>Powered by GitHub Pages
-    </footer>
+<main class="shell" id="main">
+    <section class="hero" id="top" aria-labelledby="hero-name">
+        <p class="cmd"><span class="p" aria-hidden="true">❯</span>whoami</p>
+        <h1 class="name" id="hero-name" aria-label="FallenLeaves"><span class="name-text" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">a</span><span style="--i:2">l</span><span style="--i:3">l</span><span style="--i:4">e</span><span style="--i:5">n</span><span style="--i:6">L</span><span style="--i:7">e</span><span style="--i:8">a</span><span style="--i:9">v</span><span style="--i:10">e</span><span style="--i:11">s</span></span><span class="cursor" aria-hidden="true"></span></h1>
+        <p class="tagline">—— 落叶 ——</p>
+        <ul class="links">
+            <li><a href="https://space.bilibili.com/491062624" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.562 3.76v7.36c-.038 1.51-.558 2.765-1.562 3.761s-2.263 1.52-3.773 1.574H5.333c-1.51-.054-2.769-.578-3.773-1.574C.556 20.112.036 18.857 0 17.346v-7.36c.036-1.51.556-2.765 1.562-3.76C2.564 5.231 3.823 4.707 5.333 4.653h.854l-1.6-2.56a.853.853 0 1 1 1.493-.853L7.68 4.653h8.64l1.6-2.453a.853.853 0 1 1 1.493.853l-1.6 2.56zM12 6.187c-2.243 0-3.973.192-5.19.576-1.217.384-2.078.907-2.582 1.568-.505.66-.757 1.587-.757 2.779v3.36c0 1.163.262 2.077.787 2.739.524.662 1.378 1.182 2.56 1.562 1.183.38 2.91.576 5.182.576 2.272 0 3.999-.196 5.182-.576 1.182-.38 2.036-.9 2.56-1.562.525-.662.788-1.576.788-2.74v-3.359c0-1.192-.252-2.118-.757-2.779-.504-.66-1.365-1.184-2.582-1.568-1.217-.384-2.947-.576-5.19-.576zm-3.2 4.16c.373 0 .71.149 1.012.448.302.299.454.633.454 1.003v.853c0 .37-.152.704-.454 1.003a1.395 1.395 0 0 1-1.012.448c-.373 0-.71-.149-1.012-.448a1.351 1.351 0 0 1-.454-1.003v-.853c0-.37.152-.704.454-1.003.302-.299.639-.448 1.012-.448zm6.4 0c.373 0 .71.149 1.012.448.302.299.454.633.454 1.003v.853c0 .37-.152.704-.454 1.003a1.395 1.395 0 0 1-1.012.448c-.373 0-.71-.149-1.012-.448a1.351 1.351 0 0 1-.454-1.003v-.853c0-.37.152-.704.454-1.003.302-.299.639-.448 1.012-.448z"/></svg>
+                <span>Bilibili</span><span class="badge">FALLENLEAVES_233</span>
+            </a></li>
+            <li><a href="https://github.com/FallenLeeee" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span><span class="badge">FallenLeeee</span>
+            </a></li>
+            <li><a href="https://www.douyin.com/user/MS4wLjABAAAAR3K6HW8QwsuaDjyFrAQt5fJtC8XMJB4SMzOgHcVDwGEND9ABQGiOGqcGqluFDxd0" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                <span>抖音</span><span class="badge">FallenLee</span>
+            </a></li>
+        </ul>
+    </section>
 
-    <script src="vendor/marked.min.js"></script>
-    <script src="projects-data.js"></script>
-    <script type="module" src="js/main.js?v=3"></script>
+    <section class="block win" id="about" aria-labelledby="h-about">
+        <div class="win-bar" aria-hidden="true">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-title">fallenleaves@blog: ~/about.md</span>
+        </div>
+        <div class="win-body">
+            <h2 class="cmd" id="h-about"><span class="p" aria-hidden="true">❯</span>cat about.md</h2>
+            <p class="out">流萤厨一只，没事喜欢捣鼓AI。还是学生时间不多，再加上懒得考证所以没啥成就，就喜欢没事的时候写点小玩意儿。</p>
+        </div>
+    </section>
+
+    <section class="block win" id="stack" aria-labelledby="h-stack">
+        <div class="win-bar" aria-hidden="true">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-title">fallenleaves@blog: ~/stack</span>
+        </div>
+        <div class="win-body">
+            <h2 class="cmd" id="h-stack"><span class="p" aria-hidden="true">❯</span>ls ~/stack</h2>
+            <ul class="tags">
+                <li>C#</li>
+                <li>Java</li>
+                <li>Python</li>
+                <li>JavaScript</li>
+                <li>Docker</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="block win" id="github" aria-labelledby="h-github">
+        <div class="win-bar" aria-hidden="true">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-title">fallenleaves@blog: ~/github</span>
+        </div>
+        <div class="win-body">
+        <h2 class="cmd" id="h-github"><span class="p" aria-hidden="true">❯</span>gh --stats FallenLeeee</h2>
+        <!-- stats:start -->
+        <dl class="kv">
+            <div><dt>repos</dt><dd>5</dd></div>
+            <div><dt>stars</dt><dd>15</dd></div>
+            <div><dt>followers</dt><dd>1</dd></div>
+        </dl>
+        <div class="langs" role="img" aria-label="仓库语言占比：C# 73.9%、Python 8.4%、Java 7.3%、JavaScript 6.6%、其他 3.9%">
+            <div class="lang-bar">
+                <i style="--w:73.9%;--c:var(--accent)"></i>
+                <i style="--w:8.4%;--c:#7fd8b0"></i>
+                <i style="--w:7.3%;--c:#5fae93"></i>
+                <i style="--w:6.6%;--c:#4a8673"></i>
+                <i style="--w:3.9%;--c:#355e53"></i>
+            </div>
+            <ul class="lang-legend">
+                <li><i style="--c:var(--accent)"></i>C#<b>73.9%</b></li>
+                <li><i style="--c:#7fd8b0"></i>Python<b>8.4%</b></li>
+                <li><i style="--c:#5fae93"></i>Java<b>7.3%</b></li>
+                <li><i style="--c:#4a8673"></i>JavaScript<b>6.6%</b></li>
+                <li><i style="--c:#355e53"></i>其他<b>3.9%</b></li>
+            </ul>
+        </div>
+        <p class="note">快照 2026-12-31 · <a href="https://github.com/FallenLeeee" target="_blank" rel="noopener">github.com/FallenLeeee ↗</a></p>
+        <!-- stats:end -->
+        </div>
+    </section>
+
+    <section class="block win" id="projects" aria-labelledby="h-projects">
+        <div class="win-bar" aria-hidden="true">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-title">fallenleaves@blog: ~/projects</span>
+        </div>
+        <div class="win-body">
+        <h2 class="cmd" id="h-projects"><span class="p" aria-hidden="true">❯</span>ls ~/projects</h2>
+        <ol class="cards">
+            <li class="card" data-project="0">
+                <div class="card-head">
+                    <h3 class="card-title"><a href="https://github.com/FallenLeeee/MiBudsController" target="_blank" rel="noopener">MiBudsController</a></h3>
+                    <span class="card-meta"><span>C#</span><span>★ 5</span></span>
+                </div>
+                <p class="card-desc">通过蓝牙 RFCOMM 控制 Redmi Buds 8 Pro 及协议兼容的小米/红米耳机的 Windows 桌面应用。</p>
+                <div class="card-foot">
+                    <button class="card-toggle" type="button" aria-expanded="false" aria-controls="readme-0"><span class="chev" aria-hidden="true">▸</span>README</button>
+                    <a class="card-repo" href="https://github.com/FallenLeeee/MiBudsController" target="_blank" rel="noopener">FallenLeeee/MiBudsController ↗</a>
+                </div>
+                <div class="card-readme" id="readme-0"><div class="card-readme-inner"><div class="card-readme-pad"></div></div></div>
+            </li>
+            <li class="card" data-project="1">
+                <div class="card-head">
+                    <h3 class="card-title"><a href="https://github.com/FallenLeeee/NPURealtimeSubtitle" target="_blank" rel="noopener">NPURealtimeSubtitle</a></h3>
+                    <span class="card-meta"><span>C#</span><span>★ 3</span></span>
+                </div>
+                <p class="card-desc">Windows 11 本地实时双语字幕工具：采集系统声音，本地识别与翻译，屏幕底部透明字幕。</p>
+                <div class="card-foot">
+                    <button class="card-toggle" type="button" aria-expanded="false" aria-controls="readme-1"><span class="chev" aria-hidden="true">▸</span>README</button>
+                    <a class="card-repo" href="https://github.com/FallenLeeee/NPURealtimeSubtitle" target="_blank" rel="noopener">FallenLeeee/NPURealtimeSubtitle ↗</a>
+                </div>
+                <div class="card-readme" id="readme-1"><div class="card-readme-inner"><div class="card-readme-pad"></div></div></div>
+            </li>
+            <li class="card" data-project="2">
+                <div class="card-head">
+                    <h3 class="card-title"><a href="https://github.com/FallenLeeee/PassiveMapRecorder" target="_blank" rel="noopener">PassiveMapRecorder</a></h3>
+                    <span class="card-meta"><span>Java</span><span>★ 2</span></span>
+                </div>
+                <p class="card-desc">一个纯客户端的 Fabric 模组，被动记录玩家已加载区块的地形数据，直接写入存档文件。</p>
+                <div class="card-foot">
+                    <button class="card-toggle" type="button" aria-expanded="false" aria-controls="readme-2"><span class="chev" aria-hidden="true">▸</span>README</button>
+                    <a class="card-repo" href="https://github.com/FallenLeeee/PassiveMapRecorder" target="_blank" rel="noopener">FallenLeeee/PassiveMapRecorder ↗</a>
+                </div>
+                <div class="card-readme" id="readme-2"><div class="card-readme-inner"><div class="card-readme-pad"></div></div></div>
+            </li>
+            <li class="card" data-project="3">
+                <div class="card-head">
+                    <h3 class="card-title"><a href="https://github.com/FallenLeeee/UnlockVirtualization" target="_blank" rel="noopener">CPU 虚拟化解锁工具</a></h3>
+                    <span class="card-meta"><span>C#</span><span>★ 2</span></span>
+                </div>
+                <p class="card-desc">检测并管理占用 CPU 虚拟化的应用程序和服务。</p>
+                <div class="card-foot">
+                    <button class="card-toggle" type="button" aria-expanded="false" aria-controls="readme-3"><span class="chev" aria-hidden="true">▸</span>README</button>
+                    <a class="card-repo" href="https://github.com/FallenLeeee/UnlockVirtualization" target="_blank" rel="noopener">FallenLeeee/UnlockVirtualization ↗</a>
+                </div>
+                <div class="card-readme" id="readme-3"><div class="card-readme-inner"><div class="card-readme-pad"></div></div></div>
+            </li>
+        </ol>
+        </div>
+    </section>
+</main>
+
+<footer class="status">
+    <span>© 2026 FallenLeaves</span>
+    <span class="sep" aria-hidden="true">✦</span>
+    <a href="https://github.com/FallenLeeee" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep" aria-hidden="true">✦</span>
+    <span>Powered by GitHub Pages</span>
+</footer>
+
+<script type="module" src="js/main.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+{
+    "name": "FallenLeaves 的博客",
+    "short_name": "FallenLeaves",
+    "description": "流萤厨一只，没事喜欢捣鼓 AI，写点小玩意儿。",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#050505",
+    "theme_color": "#050505",
+    "icons": [
+        { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+        { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}
